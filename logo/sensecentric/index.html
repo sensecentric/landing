@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="robots" content="noindex, nofollow">
+	<title>Sensecentric logo</title>
+	<link rel="icon" href="icons/favicon.ico" sizes="16x16 32x32 48x48">
+	<link rel="icon" href="icons/icon-96.png" type="image/png" sizes="96x96">
+	<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+	<style>
+		* { box-sizing: border-box; }
+		body { margin: 0; background: #000; color: #8B93A7; font: 500 15px/1.4 -apple-system, system-ui, sans-serif; }
+		h2 { margin: 0; padding: 20px; font: inherit; text-align: center; color: #A7ADBB; background: #15161B; }
+		section { display: grid; grid-template-columns: 1fr 1fr; }
+		.panel { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 40px; padding: 56px 32px; background: #000; }
+		.light { background: #FFF; }
+		.gray { background: #8D919C; }
+		.wide { grid-column: 1 / -1; }
+		.panel img { display: block; max-width: 100%; }
+		sensecentric-logo { max-width: 1100px; }
+		sensecentric-logo[variant="mark"] { max-width: 420px; }
+		button { grid-column: 1 / -1; padding: 16px; border: 0; background: #15161B; color: #FFF; font: inherit; cursor: pointer; }
+		@media (max-width: 800px) { section { grid-template-columns: 1fr; } }
+	</style>
+	<script type="module" src="animation/sensecentric-logo.js"></script>
+</head>
+<body>
+	<h2>Animated logo</h2>
+	<section>
+		<div class="panel wide"><sensecentric-logo theme="dark"></sensecentric-logo></div>
+		<div class="panel wide light"><sensecentric-logo theme="light"></sensecentric-logo></div>
+		<button type="button">Replay</button>
+	</section>
+	<h2>Animated mark and small logo</h2>
+	<section>
+		<div class="panel"><sensecentric-logo variant="mark" theme="dark"></sensecentric-logo></div>
+		<div class="panel light"><sensecentric-logo variant="mark" theme="light"></sensecentric-logo></div>
+		<div class="panel"><sensecentric-logo theme="dark" style="width: 300px"></sensecentric-logo></div>
+		<div class="panel light"><sensecentric-logo theme="light" style="width: 300px"></sensecentric-logo></div>
+	</section>
+	<h2>Static logo</h2>
+	<section>
+		<div class="panel wide"><img src="logo/sensecentric-dark.svg" width="900" alt="sensecentric"></div>
+		<div class="panel wide light"><img src="logo/sensecentric-light.svg" width="900" alt="sensecentric"></div>
+		<div class="panel"><img src="logo/sensecentric-small-dark.svg" width="250" alt="sensecentric"><img src="logo/sensecentric-tiny-dark.svg" width="150" alt="sensecentric"></div>
+		<div class="panel light"><img src="logo/sensecentric-small-light.svg" width="250" alt="sensecentric"><img src="logo/sensecentric-tiny-light.svg" width="150" alt="sensecentric"></div>
+		<div class="panel"><img src="logo/sensecentric-mono-white.svg" width="420" alt="sensecentric"></div>
+		<div class="panel light"><img src="logo/sensecentric-mono-black.svg" width="420" alt="sensecentric"></div>
+	</section>
+	<h2>Icons</h2>
+	<section>
+		<div class="panel wide gray">
+			<img src="icons/icon-512.png" width="256" alt="">
+			<img src="icons/icon-128.png" srcset="icons/icon-256.png 2x" width="128" alt="">
+			<img src="icons/icon-64.png" srcset="icons/icon-128.png 2x" width="64" alt="">
+			<img src="icons/icon-48.png" srcset="icons/icon-96.png 2x" width="48" alt="">
+			<img src="icons/icon-32.png" srcset="icons/icon-64.png 2x" width="32" alt="">
+			<img src="icons/icon-16.png" srcset="icons/icon-32.png 2x" width="16" alt="">
+		</div>
+	</section>
+	<h2>Link preview</h2>
+	<section>
+		<div class="panel wide"><img src="social/og-image.png" width="600" alt=""></div>
+	</section>
+	<script>
+		document.querySelector("button").addEventListener("click", () => {
+			document.querySelectorAll("sensecentric-logo").forEach((logo) => {
+				logo.currentTime = 0;
+				logo.play();
+			});
+		});
+	</script>
+</body>
+</html>
